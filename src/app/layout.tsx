@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI 服務處 — 你的 AI 辦公室團隊",
+  title: "Tongswan — 你的 AI 辦公室團隊",
   description:
     "用 AI Agent 團隊取代傳統政治人物服務辦公室人力，專為台灣地方民意代表設計的智慧辦公系統。",
 };
