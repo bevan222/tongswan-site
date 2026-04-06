@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, ReactNode } from "react";
+import { useEffect, useRef, useState, ReactNode } from "react";
 
 export default function AnimatedSection({
   children,
@@ -12,32 +12,47 @@ export default function AnimatedSection({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    // Set initial hidden state via JS only (SSR renders visible)
-    el.style.opacity = "0";
-    el.style.transform = "translateY(40px)";
-    el.style.transition = `opacity 0.6s ease-out ${delay}s, transform 0.6s ease-out ${delay}s`;
+    // Element should be visible if it's at or above the bottom of viewport
+    // This catches: elements in viewport AND elements already scrolled past
+    const check = () => {
+      const rect = el.getBoundingClientRect();
+      return rect.top < window.innerHeight + 100;
+    };
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.style.opacity = "1";
-          el.style.transform = "translateY(0)";
-          observer.unobserve(el);
-        }
-      },
-      { rootMargin: "-80px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [delay]);
+    if (check()) {
+      setVisible(true);
+      return;
+    }
+
+    let raf: number;
+    const poll = () => {
+      if (check()) {
+        setVisible(true);
+        return;
+      }
+      raf = requestAnimationFrame(poll);
+    };
+    raf = requestAnimationFrame(poll);
+
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(20px)",
+        transition: `opacity 0.6s ease-out ${delay}s, transform 0.6s ease-out ${delay}s`,
+      }}
+    >
       {children}
     </div>
   );
