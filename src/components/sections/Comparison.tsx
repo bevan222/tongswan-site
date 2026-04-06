@@ -29,39 +29,44 @@ const rows = [
   },
   {
     label: "發文控制權",
-    traditional: "✅ 人工",
-    generic: "⚠️ 可能失控",
-    ours: "✅ 必經人工審核",
+    traditional: "人工",
+    generic: "可能失控",
+    ours: "必經人工審核",
   },
 ];
 
 export default function Comparison() {
   return (
-    <section className="py-24 px-6">
-      <div className="max-w-5xl mx-auto">
+    <section className="py-24">
+      <div className="container mx-auto px-6 max-w-5xl">
         <AnimatedSection>
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+          <h2 className="font-headline text-[1.75rem] font-semibold text-center mb-4">
             這不是 ChatGPT 加個對話框
           </h2>
-          <p className="text-muted text-center mb-16 max-w-xl mx-auto">
+          <p className="text-on-surface-variant text-center mb-16 max-w-xl mx-auto">
             看看我們和其他方案的差異
           </p>
         </AnimatedSection>
 
         <AnimatedSection delay={0.2}>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto bg-surface-container-lowest rounded-2xl shadow-sm">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="border-b border-card-border">
-                  <th className="text-left py-4 px-4 text-muted font-medium" />
-                  <th className="text-center py-4 px-4 text-muted font-medium text-sm">
+                <tr className="border-b border-outline-variant/30">
+                  <th className="text-left py-4 px-6 text-on-surface-variant font-medium" />
+                  <th className="text-center py-4 px-4 text-on-surface-variant font-medium text-sm">
                     傳統辦公室
                   </th>
-                  <th className="text-center py-4 px-4 text-muted font-medium text-sm">
+                  <th className="text-center py-4 px-4 text-on-surface-variant font-medium text-sm">
                     通用 AI 工具
                   </th>
-                  <th className="text-center py-4 px-4 font-medium text-sm text-accent">
-                    AI 辦公室系統
+                  <th className="text-center py-4 px-4 font-semibold text-sm text-primary">
+                    <div className="flex items-center justify-center gap-1">
+                      <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>
+                        check_circle
+                      </span>
+                      Tongswan
+                    </div>
                   </th>
                 </tr>
               </thead>
@@ -69,18 +74,18 @@ export default function Comparison() {
                 {rows.map((row, i) => (
                   <tr
                     key={i}
-                    className="border-b border-card-border/50 hover:bg-card-bg/50 transition-colors"
+                    className="border-b border-outline-variant/20 last:border-b-0 hover:bg-surface-container-low transition-colors"
                   >
-                    <td className="py-4 px-4 font-medium text-sm">
+                    <td className="py-4 px-6 font-medium text-sm">
                       {row.label}
                     </td>
-                    <td className="py-4 px-4 text-center text-muted text-sm">
+                    <td className="py-4 px-4 text-center text-on-surface-variant text-sm">
                       {row.traditional}
                     </td>
-                    <td className="py-4 px-4 text-center text-muted text-sm">
+                    <td className="py-4 px-4 text-center text-on-surface-variant text-sm">
                       {row.generic}
                     </td>
-                    <td className="py-4 px-4 text-center text-sm text-accent font-medium">
+                    <td className="py-4 px-4 text-center text-sm text-primary font-semibold">
                       {row.ours}
                     </td>
                   </tr>

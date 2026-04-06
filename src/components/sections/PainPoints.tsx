@@ -4,47 +4,54 @@ import AnimatedSection from "../AnimatedSection";
 
 const painPoints = [
   {
-    icon: "📱",
+    icon: "query_stats",
     title: "訊息爆量看不完",
-    desc: "選民在社群上反映問題，你根本沒時間一一查看回覆。",
+    desc: "選民在社群上反映問題，你根本沒時間一一查看回覆，錯失第一時間回應的機會。",
   },
   {
-    icon: "🗣️",
-    title: "助理語氣不像你",
-    desc: "請助理代回覆，語氣跟你差很多，粉絲一眼就看得出來。",
+    icon: "edit_document",
+    title: "稿件產出緩慢",
+    desc: "社群貼文、新聞稿與質詢稿撰寫緩慢，難以跟上快速變化的政治議題。",
   },
   {
-    icon: "🔎",
-    title: "不知道選區在聊什麼",
-    desc: "想經營社群但不知道選區最近在討論什麼議題。",
+    icon: "groups",
+    title: "人力配置失衡",
+    desc: "幕僚忙於行政瑣事與重複回覆，無法投入深度的政策研究或戰略規劃。",
   },
   {
-    icon: "⚠️",
-    title: "怕回錯話踩紅線",
-    desc: "怕回錯話、踩紅線，乾脆不回，錯失互動機會。",
+    icon: "shield_person",
+    title: "形象管理斷層",
+    desc: "助理代回覆語氣跟你差很多，難以維持一致且具權威感的政治品牌。",
   },
 ];
 
 export default function PainPoints() {
   return (
-    <section id="pain-points" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section id="pain-points" className="py-24 bg-surface-container-low">
+      <div className="container mx-auto px-6">
         <AnimatedSection>
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+          <h2 className="font-headline text-[1.75rem] font-semibold text-center mb-4">
             經營選區，你是不是也遇到這些問題？
           </h2>
-          <p className="text-muted text-center mb-16 max-w-xl mx-auto">
-            傳統的服務處運作模式，已經跟不上社群時代的節奏
+          <p className="text-on-surface-variant text-center mb-16 max-w-xl mx-auto">
+            傳統的選民服務與社群經營耗費大量人力，卻往往難以追蹤成效。我們解決政治人物最頭痛的核心痛點。
           </p>
         </AnimatedSection>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {painPoints.map((item, i) => (
             <AnimatedSection key={i} delay={i * 0.1}>
-              <div className="bg-card-bg border border-card-border rounded-xl p-6 hover:border-accent/30 transition-colors h-full">
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                <p className="text-muted leading-relaxed">{item.desc}</p>
+              <div className="p-6 bg-surface-container-lowest rounded-xl flex gap-4 transition-all hover:bg-surface-bright h-full">
+                <span
+                  className="material-symbols-outlined text-primary mt-1 shrink-0"
+                  style={{ fontVariationSettings: "'FILL' 1" }}
+                >
+                  {item.icon}
+                </span>
+                <div>
+                  <h4 className="font-bold mb-1">{item.title}</h4>
+                  <p className="text-sm text-on-surface-variant">{item.desc}</p>
+                </div>
               </div>
             </AnimatedSection>
           ))}

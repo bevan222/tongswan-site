@@ -1,3 +1,4 @@
+import Nav from "@/components/sections/Nav";
 import Hero from "@/components/sections/Hero";
 import PainPoints from "@/components/sections/PainPoints";
 import SolutionOverview from "@/components/sections/SolutionOverview";
@@ -12,6 +13,7 @@ import Footer from "@/components/sections/Footer";
 export default function Home() {
   return (
     <main>
+      <Nav />
       <Hero />
       <PainPoints />
       <SolutionOverview />
